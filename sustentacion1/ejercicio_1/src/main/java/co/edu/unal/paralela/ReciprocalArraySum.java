@@ -185,6 +185,7 @@ public final class ReciprocalArraySum {
     protected static double parManyTaskArraySum(final double[] input,
             final int numTasks) {
 
+        // 1. Crear el arreglo de tareas y asignar a cada una su rango [inicio, fin)
         ReciprocalArraySumTask[] tasks = new ReciprocalArraySumTask[numTasks];
 
         for (int i = 0; i < numTasks; i++) {
@@ -194,16 +195,20 @@ public final class ReciprocalArraySum {
                     input);
         }
 
+        // 2. Lanzar las tareas secundarias (1..numTasks-1) en paralelo en el ForkJoinPool
         for (int i = 1; i < numTasks; i++) {
             tasks[i].fork();
         }
 
+        // 3. Ejecutar la primera tarea directamente en el hilo actual para no dejarlo ocioso
         tasks[0].compute();
 
+        // 4. Esperar a que todas las tareas secundarias terminen
         for (int i = 1; i < numTasks; i++) {
             tasks[i].join();
         }
 
+        // 5. Sumar los resultados parciales de todas las tareas
         double sum = 0;
 
         for (int i = 0; i < numTasks; i++) {
