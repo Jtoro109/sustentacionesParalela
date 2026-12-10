@@ -6,7 +6,6 @@ import java.util.concurrent.Phaser;
 import junit.framework.TestCase;
 
 public class OneDimAveragingPhaserTest extends TestCase {
-    // Número de veces para repetir cada test, para lograr resultados consistentes en el tiempo.
     final static private int niterations = 12000;
 
     private static int getNCores() {
@@ -19,9 +18,6 @@ public class OneDimAveragingPhaserTest extends TestCase {
         return input;
     }
 
-    /**
-     * Una implmenetación de referencia de runSequential, en caso de que se modifique accidentalmente el código fuente.
-     */
     public void runSequential(final int iterations, double[] myNew, double[] myVal, final int n) {
         for (int iter = 0; iter < iterations; iter++) {
             for (int j = 1; j <= n; j++) {
@@ -81,14 +77,7 @@ public class OneDimAveragingPhaserTest extends TestCase {
         }
     }
 
-    /**
-     * Función helper para probar la implementación paralela de dos tareas.
-     *
-     * @param N El tamaño del arreglo para hacer la prueba
-     * @return La mejora en rapidez lograda, No todas las pruebas utilizan esta información
-     */
     private double parTestHelper(final int N, final int ntasks) {
-        // Crea una entrada de forma aleatoria
         double[] myNew = createArray(N);
         double[] myVal = createArray(N);
         final double[] myNewRef = createArray(N);
@@ -111,9 +100,6 @@ public class OneDimAveragingPhaserTest extends TestCase {
         return (double)(barrierEndTime - barrierStartTime) / (double)(fuzzyEndTime - fuzzyStartTime);
     }
 
-    /**
-     * Prueba sobre una entrada de gran tamaño.
-     */
     public void testFuzzyBarrier() {
         final double expected = 1.1;
         final double speedup = parTestHelper(4 * 1024 * 1024, getNCores() * 16);
