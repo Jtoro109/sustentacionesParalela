@@ -1,4 +1,10 @@
 -------------------------------------------------------------------------------
 Test set: co.edu.unal.paralela.StudentAnalyticsTest
 -------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.699 sec - in co.edu.unal.paralela.StudentAnalyticsTest
+Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.522 sec <<< FAILURE! - in co.edu.unal.paralela.StudentAnalyticsTest
+testCountNumberOfFailedStudentsOlderThan20Perf(co.edu.unal.paralela.StudentAnalyticsTest)  Time elapsed: 0.269 sec  <<< FAILURE!
+junit.framework.AssertionFailedError: Expected parallel version to run at least 1.2x faster but speedup was 1.1904761904761905
+	at junit.framework.Assert.fail(Assert.java:47)
+	at junit.framework.Assert.assertTrue(Assert.java:20)
+	at co.edu.unal.paralela.StudentAnalyticsTest.testCountNumberOfFailedStudentsOlderThan20Perf(StudentAnalyticsTest.java:143)
+
